@@ -15,3 +15,9 @@
 !/assets/img/
 !/assets/video/
 !/assets/fonts/
+# The two later directions and what they share
+!/a-day-at-the-club/
+!/the-club-signed/
+!/shared/
+!/media/
+.DS_Store
