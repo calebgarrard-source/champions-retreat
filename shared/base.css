@@ -1,0 +1,47 @@
+/* Shared base for the Dec 3 options. The club's own type, set heavy the way the club sets it: Optima Bold headlines
+   (system Optima carries the bold on Apple devices; the preview kit gpa6brv has the regular), Proxima Nova text. */
+@property --pen { syntax: '<percentage>'; inherits: false; initial-value: 112%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.62 "proxima-nova", "Avenir Next", Avenir, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+img, video, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+option { line-height: 1.5; }
+h1, h2, h3, p, figure, blockquote { margin: 0; }
+:root {
+  --bold: Optima, "optima-lt-pro", "Optima nova LT Pro", Candara, sans-serif;
+  --roman: "optima-lt-pro", Optima, "Optima nova LT Pro", Candara, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --gold: #d9c756;          /* the club's gold, from its live stylesheet */
+  --bronze: #b08d63;        /* the club's bronze, from the logo rule and its quote credits */
+  --gutter: clamp(20px, 4vw, 56px);
+}
+h1, h2, h3 { font-family: var(--bold); font-weight: 700; text-wrap: balance; letter-spacing: -.005em; }
+p { text-wrap: pretty; }
+ol, ul { margin: 0; padding: 0; list-style: none; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: fixed; left: 16px; top: -64px; z-index: 100; padding: 10px 16px; background: #000; color: #fff; text-decoration: none; }
+.skip:focus { top: 12px; }
+.press { transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease; }
+.press:active { transform: scale(0.97); }
+
+/* the three champions' own signatures, written left to right as they arrive (a pen-edge wipe over the club's artwork) */
+.sig { display: block; width: 100%; aspect-ratio: var(--sig-ar); background: currentColor;
+  -webkit-mask: var(--sig) center / contain no-repeat, linear-gradient(90deg, #000 calc(var(--pen) - 7%), transparent calc(var(--pen) + 3%));
+  -webkit-mask-composite: source-in;
+  mask: var(--sig) center / contain no-repeat, linear-gradient(90deg, #000 calc(var(--pen) - 7%), transparent calc(var(--pen) + 3%));
+  mask-composite: intersect; }
+.sig--palmer { --sig: url("../media/sig-palmer.png"); --sig-ar: 779 / 483; }
+.sig--nicklaus { --sig: url("../media/sig-nicklaus.svg"); --sig-ar: 230.882 / 106.384; }
+.sig--player { --sig: url("../media/sig-player.svg"); --sig-ar: 221.363 / 107.476; }
+.motion .sig { --pen: -8%; }
+.motion .sig.is-signed { --pen: 112%; transition: --pen var(--sig-dur, 1700ms) cubic-bezier(.5, .08, .4, 1) var(--sig-delay, 0ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
+}
